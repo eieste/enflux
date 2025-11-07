@@ -1,0 +1,64 @@
+
+
+lines:
+  - class: Electric::Bus::I2C
+    slug: sensor_bus
+    metadata:
+      name: "I2C Sensor Bus"
+      description: "Used to Connect all External Sensors"
+    signals:
+      - name: CLK
+      - name: MOSI
+      - name: MISO
+      - name: Power                       # Wild Definition change REQUIRED
+        extends: lines.sensor_bus
+  - class: Electric::PowerLine::DC
+    slug: main_24v_powerline
+
+profile:
+  - slug: powercontroll
+    metadata:
+      description: | 
+        Simulation Profile with many current Sensors
+
+templates:
+  wheel_attrs: &wheel_attrs
+    - class: Electric::Component::Consumer
+      attributes:
+        voltage: 5
+        current: 0.1
+    - class: Physic::Zylinder
+      attributes:
+        radius: 5
+        weight: 100
+
+parts:
+  - slug: wheel_fl
+    metadata:
+      name: "Wheel Front Left"
+    attributes: *wheel_attrs
+  - slug: wheel_fl
+    metadata:
+      name: "Wheel Front Right"
+    attributes: *wheel_attrs
+  - slug: wheel_fl
+    metadata:
+      name: "Wheel Back Left"
+    attributes: *wheel_attrs
+  - slug: wheel_fl
+    metadata:
+      name: "Wheel Back Right"
+    attributes: *wheel_attrs
+  - slug: chassie
+
+world:
+  slug: chassie
+  mounted:
+    - part: wheel_fl
+    - part: wheel_fr
+    - part: wheel_bl
+    - part: wheel_br
+  contains:
+    - part: powerunit
+      connected_to:
+        - line: main_24v_powerline

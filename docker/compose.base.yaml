@@ -1,0 +1,5 @@
+
+
+x-service-enflux: &service-enflux
+    image: ghcr.io/eieste/enflux:latest
+    

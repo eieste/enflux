@@ -1,0 +1,9 @@
+
+services:
+  enflux:
+    build: 
+      context: ..
+      dockerfile: docker/Dockerfile.development
+    volumes:
+      - ../:/app
+      

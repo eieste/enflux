@@ -1,0 +1,9 @@
+FROM mcr.microsoft.com/devcontainers/python:2-3.12-bullseye
+
+COPY ./src/enflux/requirements /tmp/requirements/app
+COPY ./docs/requirements /tmp/requirements/docs
+
+RUN pip3 install -r /tmp/requirements/app/*
+RUN pip3 install -r /tmp/requirements/docs/*
+
+ENTRYPOINT [  ]
